@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Study Plan 2026–27</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+  :root{--bg:#0f1117;--surface:#181c27;--card:#1e2235;--border:#2a2f45;--accent:#6c8fff;--accent2:#a78bfa;--green:#34d399;--orange:#fb923c;--pink:#f472b6;--yellow:#fbbf24;--cyan:#22d3ee;--text:#e2e8f0;--muted:#94a3b8;--dim:#475569;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;min-height:100vh;}
+
+  /* ── HEADER ── */
+  header{background:linear-gradient(135deg,#0f1117,#1a1f35,#0f1117);border-bottom:1px solid var(--border);padding:28px 24px 22px;text-align:center;position:relative;overflow:hidden;}
+  header::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(ellipse,rgba(108,143,255,.15),transparent 70%);pointer-events:none;}
+  header h1{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#fff;letter-spacing:-.5px;}
+  header h1 span{color:var(--accent);}
+  header p{color:var(--muted);margin-top:5px;font-size:12px;}
+  .meta-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
+  .meta-chip{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:11px;color:var(--muted);}
+  .meta-chip b{color:var(--text);}
+
+  /* ── LEGEND ── */
+  .legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--border);justify-content:center;}
+  .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+  .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+
+  /* ── TAB BAR ── */
+  .tab-bar{display:flex;overflow-x:auto;background:var(--surface);border-bottom:2px solid var(--border);padding:0 12px;scrollbar-width:none;position:sticky;top:0;z-index:100;}
+  .tab-bar::-webkit-scrollbar{display:none;}
+  .tab-btn{display:flex;align-items:center;gap:7px;padding:12px 16px;font-size:12px;font-weight:600;color:var(--muted);border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;font-family:'Inter',sans-serif;}
+  .tab-btn:hover{color:var(--text);}
+  .tab-btn.active{color:var(--text);border-bottom-color:var(--tab-color,var(--accent));}
+  .tab-btn .tab-icon{font-size:16px;}
+  .tab-btn .tab-progress{font-size:10px;background:var(--card);border-radius:8px;padding:1px 6px;color:var(--dim);}
+  .tab-btn.active .tab-progress{background:rgba(255,255,255,.1);color:var(--muted);}
+
+  /* ── TAB PANELS ── */
+  .tab-panel{display:none;padding:20px 16px 60px;max-width:960px;margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  /* ── OVERVIEW PANEL ── */
+  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px;}
+  .day-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;}
+  .day-card.sun{opacity:.45;}
+  .day-name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:5px;}
+  .day-subject{font-size:11px;font-weight:600;}
+  .day-icon{font-size:20px;margin-bottom:4px;}
+  .day-hours{font-size:10px;color:var(--muted);margin-top:3px;}
+  .note-box{background:rgba(108,143,255,.07);border:1px solid rgba(108,143,255,.2);border-radius:10px;padding:14px 18px;font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:20px;}
+  .note-box b{color:var(--accent);}
+  .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:24px;}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--accent);}
+  .stat-label{font-size:10px;color:var(--muted);margin-top:2px;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--border);}
+
+  /* ── SUBJECT PANEL ── */
+  .subject-panel-header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px;}
+  .subject-panel-icon{font-size:28px;}
+  .subject-panel-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;}
+  .subject-panel-meta{margin-left:auto;font-size:11px;color:var(--muted);text-align:right;line-height:1.8;}
+  .progress-wrap{background:var(--border);border-radius:4px;height:5px;margin-top:10px;overflow:hidden;}
+  .progress-fill{height:100%;border-radius:4px;transition:width .4s;}
+  .progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;}
+
+  /* ── TABLE ── */
+  .chapters-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .chapters-table th{background:var(--surface);padding:8px 12px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);border-bottom:1px solid var(--border);}
+  .chapters-table td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  .chapters-table tr:last-child td{border-bottom:none;}
+  .chapters-table tr:hover td{background:rgba(255,255,255,.015);}
+  .phase-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap;}
+  .row-study td{background:rgba(108,143,255,.03);}
+  .row-chtest td{background:rgba(251,146,60,.05);}
+  .row-fulltest td{background:rgba(244,114,182,.07);}
+  .row-rest td{background:rgba(52,211,153,.05);}
+  .row-final td{background:rgba(167,139,250,.07);}
+  .row-divider td{background:rgba(108,143,255,.10);padding:5px 12px;font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;border-top:2px solid rgba(108,143,255,.3);border-bottom:2px solid rgba(108,143,255,.3);}
+  .sub-tag{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--muted);vertical-align:middle;margin-right:2px;letter-spacing:.03em;}
+  .ch-name{font-weight:500;color:var(--text);font-size:13px;}
+  .ch-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+  .date-cell{font-family:'Space Grotesk',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap;}
+  .week-pill{font-size:10px;background:rgba(108,143,255,.12);border:1px solid rgba(108,143,255,.2);border-radius:6px;padding:1px 6px;color:var(--accent);white-space:nowrap;}
+  .check-box{width:16px;height:16px;border:2px solid var(--border);border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;margin:0 auto;}
+  .check-box:hover{border-color:var(--accent);}
+  .check-box.done{background:var(--green);border-color:var(--green);}
+  .check-box.done::after{content:'✓';color:#000;font-size:10px;font-weight:700;}
+  tr.completed td{opacity:.4;}
+
+  /* ── FINAL PANEL ── */
+  .final-block{border:1px solid var(--accent2);border-radius:12px;overflow:hidden;}
+  .final-header{background:linear-gradient(90deg,rgba(167,139,250,.15),rgba(108,143,255,.1));padding:14px 18px;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--accent2);}
+
+  /* ── MONTHLY CALENDAR ── */
+  .cal-section{margin-bottom:28px;}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .cal-nav-btn{background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:16px;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .15s,border-color .15s;}
+  .cal-nav-btn:hover{color:var(--text);border-color:var(--accent);}
+  .cal-month-label{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--text);}
+  .cal-count{font-size:12px;color:var(--muted);}
+  .cal-count b{color:var(--green);font-size:15px;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+  .cal-day-hdr{text-align:center;font-size:10px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;padding-bottom:4px;}
+  .cal-day{background:var(--card);border:1px solid var(--border);border-radius:8px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s;position:relative;min-height:38px;}
+  .cal-day:hover{border-color:var(--accent);background:rgba(108,143,255,.08);}
+  .cal-day.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none;}
+  .cal-day.today{border-color:var(--accent);background:rgba(108,143,255,.1);}
+  .cal-day.studied{background:rgba(52,211,153,.15);border-color:#34d399;}
+  .cal-day.studied .cal-tick{display:flex;}
+  .cal-day-num{font-size:12px;font-weight:600;color:var(--text);line-height:1;}
+  .cal-tick{display:none;position:absolute;bottom:3px;right:4px;color:#34d399;font-size:11px;font-weight:700;line-height:1;}
+  .cal-day.today .cal-day-num{color:var(--accent);}
+
+  /* ── DUE ITEMS ── */
+  .due-section{margin-bottom:28px;}
+  .due-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .due-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--text);}
+  .due-add-btn{background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--accent);font-size:12px;font-weight:600;padding:4px 12px;cursor:pointer;transition:background .15s;}
+  .due-add-btn:hover{background:rgba(108,143,255,.1);}
+  .due-list{display:flex;flex-direction:column;gap:6px;}
+  .due-item{display:flex;align-items:flex-start;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;}
+  .due-item.done-due{opacity:.45;}
+  .due-item.done-due .due-text{text-decoration:line-through;}
+  .due-check{width:16px;height:16px;min-width:16px;border:2px solid var(--border);border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .15s;}
+  .due-check:hover{border-color:var(--green);}
+  .due-check.done{background:var(--green);border-color:var(--green);}
+  .due-check.done::after{content:'✓';color:#000;font-size:10px;font-weight:700;}
+  .due-text{font-size:12px;color:var(--text);flex:1;word-break:break-word;line-height:1.5;}
+  .due-del{background:none;border:none;color:var(--dim);font-size:14px;cursor:pointer;padding:0 2px;line-height:1;margin-top:1px;}
+  .due-del:hover{color:var(--red,#f87171);}
+  .due-input-row{display:flex;gap:8px;margin-top:8px;}
+  .due-input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;padding:7px 10px;font-family:'Inter',sans-serif;outline:none;}
+  .due-input:focus{border-color:var(--accent);}
+  .due-input::placeholder{color:var(--dim);}
+  .due-submit{background:var(--accent);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:600;padding:7px 14px;cursor:pointer;font-family:'Inter',sans-serif;}
+  .due-submit:hover{opacity:.9;}
+  .due-empty{font-size:12px;color:var(--dim);text-align:center;padding:14px 0;}
+
+  /* ── TODAY'S TASKS ── */
+  .today-section{margin-bottom:24px;}
+  .today-task{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:7px;transition:opacity .2s;}
+  .today-task.done-task{opacity:.45;}
+  .today-check{width:18px;height:18px;min-width:18px;border:2px solid var(--border);border-radius:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all .15s;flex-shrink:0;}
+  .today-check:hover{border-color:var(--green);}
+  .today-check.done{background:var(--green);border-color:var(--green);}
+  .today-check.done::after{content:'✓';color:#000;font-size:11px;font-weight:700;}
+
+  @media(max-width:640px){
+    .week-grid{grid-template-columns:repeat(4,1fr);}
+    .tab-btn .tab-name{display:none;}
+    .tab-btn{padding:12px 12px;}
+    .subject-panel-meta{display:none;}
+  }
+
+  /* ── LOGIN SCREEN ── */
+  #loginScreen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;}
+  .login-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px 36px;text-align:center;max-width:340px;width:90%;}
+  .login-emoji{font-size:48px;margin-bottom:16px;}
+  .login-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:6px;}
+  .login-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6;}
+  .google-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:none;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif;transition:opacity .15s;}
+  .google-btn:hover{opacity:.9;}
+  .google-btn svg{flex-shrink:0;}
+  .login-error{font-size:12px;color:#f87171;margin-top:14px;display:none;}
+  .login-loading{font-size:12px;color:var(--muted);margin-top:14px;display:none;}
+  #appRoot{display:none;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-emoji">📚</div>
+    <div class="login-title" id="loginTitle">Welcome!</div>
+    <div class="login-sub">Sign in with Google to load your study progress across all devices — your ticks, calendar and due items are all saved to your account.</div>
+    <button class="google-btn" id="googleSignInBtn">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+      Continue with Google
+    </button>
+    <div class="login-loading" id="loginLoading">Signing in…</div>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<!-- APP (hidden until logged in) -->
+<div id="appRoot">
+<header>
+  <h1>Class 10 Study Plan <span>2026–27</span></h1>
+  <p>All 7 subjects in parallel · One subject per day · Finishing January 2027</p>
+  <div class="meta-bar">
+    <div class="meta-chip">📅 Start: <b>17 Jun 2026</b></div>
+    <div class="meta-chip">🎯 Boards: <b>Feb 2027</b></div>
+    <div class="meta-chip">⏱ Daily: <b>2–4 hrs</b></div>
+    <div class="meta-chip">🔄 Mode: <b>Parallel</b></div>
+    <div class="meta-chip">📚 Subjects: <b>7</b></div>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="leg-item"><div class="dot" style="background:#6c8fff"></div> Study + Exercises</div>
+  <div class="leg-item"><div class="dot" style="background:#fb923c"></div> Chapter Test</div>
+  <div class="leg-item"><div class="dot" style="background:#f472b6"></div> Full-Length Half Test</div>
+  <div class="leg-item"><div class="dot" style="background:#34d399"></div> Subject Rest</div>
+  <div class="leg-item"><div class="dot" style="background:#a78bfa"></div> Final All-Subject Test</div>
+</div>
+
+<!-- TAB BAR (built by JS) -->
+<div class="tab-bar" id="tabBar"></div>
+
+<!-- PANELS (built by JS) -->
+<div id="panels"></div>
+
+<!-- Firebase SDKs — must load before main script -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+const SUBJECTS = [
+  {
+    name:"Mathematics", short:"Maths", icon:"📐", color:"#6c8fff", weekday:"Monday",
+    startOffset:0, chaptersPerWeek:1, ftWeeks:1, restWeeks:2,
+    chapters:[
+      {ch:"Real Numbers"},
+      {ch:"Polynomials"},
+      {ch:"Pair of Linear Equations in Two Variables"},
+      {ch:"Quadratic Equations"},
+      {ch:"Arithmetic Progressions"},
+      {ch:"Triangles"},
+      {ch:"Coordinate Geometry"},
+      {ch:"Introduction to Trigonometry"},
+      {ch:"Some Applications of Trigonometry"},
+      {ch:"Circles"},
+      {ch:"Areas Related to Circles"},
+      {ch:"Surface Areas and Volumes"},
+      {ch:"Statistics"},
+      {ch:"Probability"}
+    ]
+  },
+  {
+    name:"Science", short:"Science", icon:"🔬", color:"#22d3ee", weekday:"Tuesday",
+    startOffset:1, chaptersPerWeek:1, ftWeeks:1, restWeeks:2,
+    // Interleaved: Physics → Chemistry → Biology → repeat
+    chapters:[
+      {ch:"Light — Reflection and Refraction",          sub:"⚡ Physics"},
+      {ch:"Chemical Reactions and Equations",            sub:"🧪 Chemistry"},
+      {ch:"Life Processes",                              sub:"🌿 Biology"},
+      {ch:"The Human Eye and the Colourful World",       sub:"⚡ Physics"},
+      {ch:"Acids, Bases and Salts",                     sub:"🧪 Chemistry"},
+      {ch:"Control and Coordination",                    sub:"🌿 Biology"},
+      {ch:"Electricity",                                 sub:"⚡ Physics"},
+      {ch:"Metals and Non-metals",                       sub:"🧪 Chemistry"},
+      {ch:"How do Organisms Reproduce?",                 sub:"🌿 Biology"},
+      {ch:"Magnetic Effects of Electric Current",        sub:"⚡ Physics"},
+      {ch:"Carbon and its Compounds",                    sub:"🧪 Chemistry"},
+      {ch:"Heredity",                                    sub:"🌿 Biology"},
+      {ch:"Our Environment",                             sub:"🌿 Biology"}
+    ]
+  },
+  {
+    name:"Social Science", short:"SST", icon:"🌏", color:"#fb923c", weekday:"Wednesday",
+    startOffset:0, chaptersPerWeek:2, ftWeeks:1, restWeeks:1,
+    // Interleaved: History → Geography → Pol.Sci → Economics → repeat
+    // 2 chapters per study week, each from different sub-subjects in rotation
+    chapters:[
+      {ch:"Rise of Nationalism in Europe",              sub:"📜 History"},
+      {ch:"Resources and Development",                  sub:"🗺 Geography"},
+      {ch:"Power Sharing",                              sub:"⚖️ Pol. Science"},
+      {ch:"Development",                                sub:"💰 Economics"},
+      {ch:"Nationalism in India",                       sub:"📜 History"},
+      {ch:"Forest and Wildlife Resources",              sub:"🗺 Geography"},
+      {ch:"Federalism",                                 sub:"⚖️ Pol. Science"},
+      {ch:"Sectors of the Indian Economy",              sub:"💰 Economics"},
+      {ch:"The Making of a Global World",               sub:"📜 History"},
+      {ch:"Water Resources",                            sub:"🗺 Geography"},
+      {ch:"Gender, Religion and Caste",                 sub:"⚖️ Pol. Science"},
+      {ch:"Money and Credit",                           sub:"💰 Economics"},
+      {ch:"The Age of Industrialisation",               sub:"📜 History"},
+      {ch:"Agriculture",                                sub:"🗺 Geography"},
+      {ch:"Political Parties",                          sub:"⚖️ Pol. Science"},
+      {ch:"Globalisation and the Indian Economy",       sub:"💰 Economics"},
+      {ch:"Print Culture and the Modern World",         sub:"📜 History"},
+      {ch:"Minerals and Energy Resources",              sub:"🗺 Geography"},
+      {ch:"Outcomes of Democracy",                      sub:"⚖️ Pol. Science"},
+      {ch:"Consumer Rights",                            sub:"💰 Economics"},
+      {ch:"Manufacturing Industries",                   sub:"🗺 Geography"},
+      {ch:"Lifelines of National Economy",              sub:"🗺 Geography"}
+    ]
+  },
+  {
+    name:"English", short:"English", icon:"📖", color:"#34d399", weekday:"Thursday",
+    startOffset:1, chaptersPerWeek:2, ftWeeks:1, restWeeks:1,
+    chapters:[
+      {ch:"A Letter to God",                            sub:"📗 First Flight"},
+      {ch:"A Triumph of Surgery",                       sub:"📘 Footprints"},
+      {ch:"Nelson Mandela: Long Walk to Freedom",       sub:"📗 First Flight"},
+      {ch:"The Thief's Story",                          sub:"📘 Footprints"},
+      {ch:"Two Stories about Flying",                   sub:"📗 First Flight"},
+      {ch:"The Midnight Visitor",                       sub:"📘 Footprints"},
+      {ch:"From the Diary of Anne Frank",               sub:"📗 First Flight"},
+      {ch:"A Question of Trust",                        sub:"📘 Footprints"},
+      {ch:"The Hundred Dresses — I",                    sub:"📗 First Flight"},
+      {ch:"Footprints without Feet",                    sub:"📘 Footprints"},
+      {ch:"The Hundred Dresses — II",                   sub:"📗 First Flight"},
+      {ch:"The Making of a Scientist",                  sub:"📘 Footprints"},
+      {ch:"Glimpses of India",                          sub:"📗 First Flight"},
+      {ch:"The Necklace",                               sub:"📘 Footprints"},
+      {ch:"Mijbil the Otter",                           sub:"📗 First Flight"},
+      {ch:"The Hack Driver",                            sub:"📘 Footprints"},
+      {ch:"Madam Rides the Bus",                        sub:"📗 First Flight"},
+      {ch:"Bholi",                                      sub:"📘 Footprints"},
+      {ch:"The Sermon at Benares",                      sub:"📗 First Flight"},
+      {ch:"The Book That Saved the Earth",              sub:"📘 Footprints"},
+      {ch:"The Proposal",                               sub:"📗 First Flight"}
+    ]
+  },
+  {
+    name:"Hindi", short:"Hindi", icon:"✍️", color:"#f472b6", weekday:"Friday",
+    startOffset:0, chaptersPerWeek:2, ftWeeks:1, restWeeks:1,
+    chapters:[
+      {ch:"Surdas",                                     sub:"📙 Kshitij — Kavya"},
+      {ch:"Swayyam Prakash",                            sub:"📒 Kshitij — Gadya"},
+      {ch:"Mata Ka Anchal",                             sub:"📕 Kritika"},
+      {ch:"Tulsidas",                                   sub:"📙 Kshitij — Kavya"},
+      {ch:"Ramvriksh Benipuri",                         sub:"📒 Kshitij — Gadya"},
+      {ch:"George Pancham Ki Naak",                     sub:"📕 Kritika"},
+      {ch:"Dev",                                        sub:"📙 Kshitij — Kavya"},
+      {ch:"Yashpal",                                    sub:"📒 Kshitij — Gadya"},
+      {ch:"Sana Sana Haath Jodi",                       sub:"📕 Kritika"},
+      {ch:"Jaishankar Prasad",                          sub:"📙 Kshitij — Kavya"},
+      {ch:"Sarveshwar Dayal Saxena",                    sub:"📒 Kshitij — Gadya"},
+      {ch:"Ehi Thaiyan Jhulani Herani Ho Ram",          sub:"📕 Kritika"},
+      {ch:"Suryakant Tripathi 'Nirala'",                sub:"📙 Kshitij — Kavya"},
+      {ch:"Manohar Shyam Joshi",                        sub:"📒 Kshitij — Gadya"},
+      {ch:"Main Kyon Likhta Hoon",                      sub:"📕 Kritika"},
+      {ch:"Nagarjun",                                   sub:"📙 Kshitij — Kavya"},
+      {ch:"Mahaveer Prasad Dwivedi",                    sub:"📒 Kshitij — Gadya"},
+      {ch:"Girija Kumar Mathur",                        sub:"📙 Kshitij — Kavya"},
+      {ch:"Yatindra Mishra",                            sub:"📒 Kshitij — Gadya"},
+      {ch:"Rituraj",                                    sub:"📙 Kshitij — Kavya"},
+      {ch:"Bhagwati Charan Verma",                      sub:"📒 Kshitij — Gadya"},
+      {ch:"Manglesh Dabral",                            sub:"📙 Kshitij — Kavya"}
+    ]
+  },
+  {
+    name:"Introduction to Financial Markets", short:"Fin. Mkt.", icon:"📈", color:"#fbbf24", weekday:"Saturday",
+    startOffset:1, chaptersPerWeek:1, ftWeeks:1, restWeeks:2,
+    chapters:[
+      {ch:"Investment Basics"},
+      {ch:"Securities"},
+      {ch:"Primary Market"},
+      {ch:"Secondary Market"},
+      {ch:"Derivatives"},
+      {ch:"Depository"},
+      {ch:"Mutual Fund"},
+      {ch:"Miscellaneous"},
+      {ch:"Concepts & Modes of Analysis"},
+      {ch:"Ratio Analysis"}
+    ]
+  },
+  {
+    name:"Employability Skills", short:"Employ.", icon:"🧠", color:"#a78bfa", weekday:"Sunday",
+    startOffset:0, chaptersPerWeek:1, ftWeeks:1, restWeeks:1,
+    chapters:[
+      {ch:"Communication Skills"},
+      {ch:"Self-management Skills"},
+      {ch:"Information and Communication Technology Skills"},
+      {ch:"Entrepreneurial Skills"},
+      {ch:"Green Skills"}
+    ]
+  }
+];
+
+// ── utils ──────────────────────────────────────────────────────────────────
+const WEEKDAY_JS = {Monday:1,Tuesday:2,Wednesday:3,Thursday:4,Friday:5,Saturday:6,Sunday:0};
+function nextWeekday(from, name) {
+  const target = WEEKDAY_JS[name]; // JS getDay(): Sun=0,Mon=1..Sat=6
+  let diff = target - from.getDay();
+  if(diff < 0) diff += 7;
+  // if diff===0, stay on same day (don't advance a week)
+  const d = new Date(from);
+  d.setDate(d.getDate() + diff);
+  return d;
+}
+function addWeeks(d,w){const x=new Date(d);x.setDate(x.getDate()+w*7);return x;}
+function fmt(d){return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});}
+function fmtY(d){return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'});}
+
+function buildSchedule(sub){
+  const rows  = [];
+  const n     = sub.chapters.length;
+  const cpw   = sub.chaptersPerWeek || 1;
+  let cursor  = nextWeekday(new Date('2026-06-16'), sub.weekday);
+  cursor      = addWeeks(cursor, sub.startOffset);
+
+  // Normalise chapters to objects {ch, sub, ci}
+  const chs = sub.chapters.map((c, i) => ({
+    ch:  typeof c === 'string' ? c : c.ch,
+    tag: typeof c === 'object' && c.sub ? c.sub : null,
+    ci:  i
+  }));
+
+  // Group into study units of cpw chapters
+  const units = [];
+  for(let i = 0; i < n; i += cpw)
+    units.push(chs.slice(i, i + cpw));
+
+  const halfUnitIdx = Math.floor(units.length / 2);
+
+  units.forEach((unit, ui) => {
+    const firstCi = unit[0].ci;
+    const lastCi  = unit[unit.length - 1].ci;
+    const chNums  = unit.map(u => u.ci + 1).join(' & ');
+
+    // Build HTML lines for study and test rows
+    const studyHtml = unit.map(u => {
+      const tagHtml = u.tag ? `<span class="sub-tag">${u.tag}</span> ` : '';
+      return `${tagHtml}<b>Ch ${u.ci+1}:</b> ${u.ch}`;
+    }).join('<br>');
+
+    const testHtml = unit.map(u => {
+      const tagHtml = u.tag ? `<span class="sub-tag">${u.tag}</span> ` : '';
+      return `${tagHtml}<b>Ch ${u.ci+1}:</b> ${u.ch} — Test`;
+    }).join('<br>');
+
+    // Week A: Study
+    rows.push({
+      type:'study', firstCi, lastCi, chNums,
+      weekNum: rows.length + 1,
+      date: new Date(cursor),
+      studyHtml,
+      note: 'Read · Notes · Exercises'
+    });
+    cursor = addWeeks(cursor, 1);
+
+    // Week B: Chapter test (chapters studied the previous week)
+    rows.push({
+      type:'chtest', firstCi, lastCi, chNums,
+      weekNum: rows.length + 1,
+      date: new Date(cursor),
+      testHtml,
+      note: 'Studied last week · Test + mark today'
+    });
+    cursor = addWeeks(cursor, 1);
+
+    // Full-length test 1 after first half of units
+    if(ui === halfUnitIdx - 1){
+      const upTo = units[halfUnitIdx - 1][units[halfUnitIdx - 1].length - 1].ci + 1;
+      rows.push({
+        type:'fulltest', num:1,
+        weekNum: rows.length + 1,
+        date: new Date(cursor),
+        label: `Full-Length Test 1 — Ch 1–${upTo} (Paper + Self-review)`,
+        sub2: 'First half complete · 3-hour timed paper · Mark & review same week'
+      });
+      cursor = addWeeks(cursor, 1);
+    }
+
+    // Full-length test 2 after all units
+    if(ui === units.length - 1){
+      const from = units[halfUnitIdx][0].ci + 1;
+      rows.push({
+        type:'fulltest', num:2,
+        weekNum: rows.length + 1,
+        date: new Date(cursor),
+        label: `Full-Length Test 2 — Ch ${from}–${n} (Paper + Self-review)`,
+        sub2: 'Second half complete · 3-hour timed paper · Mark & review same week'
+      });
+      cursor = addWeeks(cursor, 1);
+    }
+  });
+
+  for(let w = 0; w < sub.restWeeks; w++){
+    rows.push({
+      type:'rest',
+      weekNum: rows.length + 1,
+      date: new Date(cursor),
+      label: `Rest & Full Revision — Week ${w+1} of ${sub.restWeeks}`,
+      sub2: 'Review notes · Redo weak exercises · Past board questions'
+    });
+    cursor = addWeeks(cursor, 1);
+  }
+
+  return { rows, endDate: cursor, units, halfUnitIdx };
+}
+
+// ── build tabs + panels ────────────────────────────────────────────────────
+const tabBar   = document.getElementById('tabBar');
+const panelsEl = document.getElementById('panels');
+
+// Overview tab
+const ovBtn = document.createElement('button');
+ovBtn.className = 'tab-btn active';
+ovBtn.innerHTML = `<span class="tab-icon">🗓</span><span class="tab-name">Overview</span>`;
+ovBtn.dataset.panel = 'panel-overview';
+tabBar.appendChild(ovBtn);
+
+const chTotal = SUBJECTS.reduce((a,s)=>a+s.chapters.length,0);
+const overviewPanel = document.createElement('div');
+overviewPanel.className = 'tab-panel active';
+overviewPanel.id = 'panel-overview';
+overviewPanel.innerHTML = `
+  <div class="summary-grid">
+    <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">Subjects</div></div>
+    <div class="stat-card"><div class="stat-num">${chTotal}</div><div class="stat-label">Chapters/Units</div></div>
+    <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">Full-Length Tests</div></div>
+    <div class="stat-card"><div class="stat-num">~33</div><div class="stat-label">Weeks</div></div>
+    <div class="stat-card"><div class="stat-num">Jan '27</div><div class="stat-label">Target</div></div>
+  </div>
+
+  <!-- ── TODAY'S TASKS ── -->
+  <div class="today-section">
+    <div class="section-title">⚡ Today's Tasks</div>
+    <div id="todayTasksBox"></div>
+  </div>
+
+  <div class="section-title">📅 Fixed Weekly Timetable (repeats every week)</div>
+  <div class="week-grid">
+    <div class="day-card"><div class="day-name">Mon</div><div class="day-icon">📐</div><div class="day-subject" style="color:#6c8fff">Mathematics</div><div class="day-hours">2–4 hrs</div></div>
+    <div class="day-card"><div class="day-name">Tue</div><div class="day-icon">🔬</div><div class="day-subject" style="color:#22d3ee">Science</div><div class="day-hours">2–4 hrs</div></div>
+    <div class="day-card"><div class="day-name">Wed</div><div class="day-icon">🌏</div><div class="day-subject" style="color:#fb923c">Social Sci.</div><div class="day-hours">2–4 hrs</div></div>
+    <div class="day-card"><div class="day-name">Thu</div><div class="day-icon">📖</div><div class="day-subject" style="color:#34d399">English</div><div class="day-hours">2–4 hrs</div></div>
+    <div class="day-card"><div class="day-name">Fri</div><div class="day-icon">✍️</div><div class="day-subject" style="color:#f472b6">Hindi</div><div class="day-hours">2–4 hrs</div></div>
+    <div class="day-card"><div class="day-name">Sat</div><div class="day-icon">📈</div><div class="day-subject" style="color:#fbbf24">Fin. Markets</div><div class="day-hours">2–4 hrs</div></div>
+    <div class="day-card"><div class="day-name">Sun</div><div class="day-icon">🧠</div><div class="day-subject" style="color:#a78bfa">Employ. Skills</div><div class="day-hours">2–4 hrs</div></div>
+  </div>
+  <div class="note-box">
+    <b>How it works:</b> Odd-positioned subjects start <b>this week</b> (SST: Wed 17 Jun · Hindi: Fri 19 Jun · Employ: Sun 21 Jun · Maths: Mon 22 Jun). Even-positioned subjects start <b>next week</b> (Science: Tue 23 Jun · English: Thu 25 Jun · Fin. Markets: Sat 27 Jun). No days wasted. Every subject follows: Study week → Test week → next chapter. <b>SST, English and Hindi</b> cover 2 chapters per study week (one from each sub-subject) to fit the January deadline.
+  </div>
+
+  <!-- ── MONTHLY CALENDAR ── -->
+  <div class="cal-section">
+    <div class="section-title">📆 Monthly Study Tracker</div>
+    <div class="cal-nav">
+      <button class="cal-nav-btn" id="calPrev">‹</button>
+      <div style="text-align:center">
+        <div class="cal-month-label" id="calMonthLabel"></div>
+        <div class="cal-count">Days studied: <b id="calCount">0</b></div>
+      </div>
+      <button class="cal-nav-btn" id="calNext">›</button>
+    </div>
+    <div class="cal-grid" id="calDayHdrs">
+      <div class="cal-day-hdr">Mon</div>
+      <div class="cal-day-hdr">Tue</div>
+      <div class="cal-day-hdr">Wed</div>
+      <div class="cal-day-hdr">Thu</div>
+      <div class="cal-day-hdr">Fri</div>
+      <div class="cal-day-hdr">Sat</div>
+      <div class="cal-day-hdr">Sun</div>
+    </div>
+    <div class="cal-grid" id="calGrid" style="margin-top:5px"></div>
+  </div>
+
+  <!-- ── DUE ITEMS ── -->
+  <div class="due-section">
+    <div class="section-title">📋 Still Due This Month</div>
+    <div class="due-header">
+      <div style="font-size:12px;color:var(--muted)">Things you didn't get to — add them here so you remember</div>
+      <button class="due-add-btn" id="dueAddBtn">+ Add item</button>
+    </div>
+    <div id="dueInputRow" class="due-input-row" style="display:none">
+      <input class="due-input" id="dueInput" placeholder="e.g. Finish Maths Ch3 exercises, revise SST Ch1..." />
+      <button class="due-submit" id="dueSubmit">Add</button>
+    </div>
+    <div class="due-list" id="dueList"></div>
+  </div>
+`;
+panelsEl.appendChild(overviewPanel);
+
+// ── FIREBASE CONFIG ───────────────────────────────────────────────────────
+// ⚠️  REPLACE these values with your own Firebase project credentials.
+// Steps: console.firebase.google.com → New project → Add web app → copy config here
+// Then enable: Authentication > Sign-in method > Google
+//              Firestore Database > Create database (start in test mode)
+const firebaseConfig = {
+  apiKey:            "REPLACE_WITH_YOUR_API_KEY",
+  authDomain:        "REPLACE_WITH_YOUR_AUTH_DOMAIN",
+  projectId:         "REPLACE_WITH_YOUR_PROJECT_ID",
+  storageBucket:     "REPLACE_WITH_YOUR_STORAGE_BUCKET",
+  messagingSenderId: "REPLACE_WITH_YOUR_SENDER_ID",
+  appId:             "REPLACE_WITH_YOUR_APP_ID"
+};
+
+// Wait for Firebase SDKs to be available before init
+function initFirebase(){
+  if(typeof firebase === 'undefined'){
+    setTimeout(initFirebase, 50);
+    return;
+  }
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db   = firebase.firestore();
+
+  // Wire up sign-in button now that firebase is ready
+  document.getElementById('googleSignInBtn').addEventListener('click', () => {
+    document.getElementById('loginLoading').style.display = 'block';
+    document.getElementById('loginError').style.display   = 'none';
+    document.getElementById('googleSignInBtn').disabled   = true;
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(err => {
+      document.getElementById('loginLoading').style.display = 'none';
+      document.getElementById('loginError').style.display   = 'block';
+      document.getElementById('loginError').textContent     = 'Sign-in failed: ' + err.message;
+      document.getElementById('googleSignInBtn').disabled   = false;
+    });
+  });
+
+  // In-memory cache so UI stays fast
+  const store = {};
+  let   fbDoc = null;
+
+  // ── CLOUD STORAGE API ───────────────────────────────────────────────────
+  const LS = {
+    get(k){ return store[k] !== undefined ? store[k] : null; },
+    set(k, v){ store[k] = v; LS._scheduleSync(); },
+    remove(k){ delete store[k]; LS._scheduleSync(); },
+    _timer: null,
+    _scheduleSync(){ clearTimeout(LS._timer); LS._timer = setTimeout(LS._flush, 800); },
+    async _flush(){
+      if(!fbDoc) return;
+      try {
+        const encoded = {};
+        Object.entries(store).forEach(([k,v]) => { encoded[k.replace(/\//g,'__SL__')] = v; });
+        await fbDoc.set({ data: encoded }, { merge: true });
+      } catch(e){ console.warn('Sync error:', e); }
+    },
+    async _load(){
+      if(!fbDoc) return;
+      try {
+        const snap = await fbDoc.get();
+        if(snap.exists){
+          const raw = snap.data().data || {};
+          Object.entries(raw).forEach(([k,v]) => { store[k.replace(/__SL__/g,'/')] = v; });
+        }
+      } catch(e){ console.warn('Load error:', e); }
+    }
+  };
+
+  // ── AUTH STATE ──────────────────────────────────────────────────────────
+  auth.onAuthStateChanged(async user => {
+    if(user){
+      // Use Google display name for greeting
+      const firstName = (user.displayName || 'there').split(' ')[0];
+      document.getElementById('loginTitle').textContent = `Hello, ${firstName}!`;
+
+      fbDoc = db.collection('users').doc(user.uid).collection('progress').doc('data');
+      await LS._load();
+
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appRoot').style.display     = 'block';
+      bootApp(LS, firstName);
+    } else {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('appRoot').style.display     = 'none';
+      document.getElementById('loginLoading').style.display = 'none';
+      document.getElementById('googleSignInBtn').disabled   = false;
+    }
+  });
+}
+
+// Start Firebase init
+initFirebase();
+
+// ── ALL APP CODE — runs inside bootApp() called after login ───────────────
+function bootApp(LS, firstName){
+
+// ── DATE HELPERS ─────────────────────────────────────────────────────────
+const MONTHS     = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const TODAY      = new Date();
+const todayStr   = () => `${TODAY.getFullYear()}-${TODAY.getMonth()}-${TODAY.getDate()}`;
+
+// ── GREETING + TODAY'S DATE in header ────────────────────────────────────
+(function setGreeting(){
+  const h = document.querySelector('header h1');
+  if(h) h.innerHTML = `Hello ${firstName}! <span>👋</span>`;
+  const p = document.querySelector('header p');
+  if(p){
+    const d = TODAY;
+    const dayName = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()];
+    const dateStr = `${dayName}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    p.innerHTML = `<span style="color:var(--accent);font-weight:600">${dateStr}</span> · All 7 subjects in parallel · 1 chapter studied per week · Tested the following week`;
+  }
+})();
+
+// ── BUILD ALL SCHEDULES (needed for today's tasks + due detection) ────────
+const ALL_SCHEDULES = SUBJECTS.map((sub,si) => ({ si, sub, ...buildSchedule(sub) }));
+
+// ── TODAY'S TASKS ─────────────────────────────────────────────────────────
+function getTodaysTasks(){
+  const todayWD  = TODAY.getDay(); // 0=Sun..6=Sat
+  const todayMs  = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate()).getTime();
+  const tasks    = [];
+
+  ALL_SCHEDULES.forEach(({ si, sub, rows }) => {
+    rows.forEach(r => {
+      if(!r.date) return;
+      const rMs = new Date(r.date.getFullYear(), r.date.getMonth(), r.date.getDate()).getTime();
+      if(rMs === todayMs){
+        const key = rowKey(si, r);
+        const done = LS.get(key) === '1';
+        tasks.push({ si, sub, r, key, done });
+      }
+    });
+  });
+  return tasks;
+}
+
+function rowKey(si, r){
+  // unique key for each row based on subject + type + date
+  const d = r.date;
+  return `row_${si}_${r.type}_${d.getFullYear()}_${d.getMonth()}_${d.getDate()}`;
+}
+
+function renderTodaysTasks(){
+  const box = document.getElementById('todayTasksBox');
+  if(!box) return;
+  const tasks = getTodaysTasks();
+  if(tasks.length === 0){
+    box.innerHTML = `<div style="font-size:12px;color:var(--dim);text-align:center;padding:12px 0">No scheduled tasks today — enjoy the day! 🎉</div>`;
+    return;
+  }
+  box.innerHTML = '';
+  tasks.forEach(({ si, sub, r, key, done }) => {
+    const item = document.createElement('div');
+    item.className = 'today-task' + (done ? ' done-task' : '');
+    item.dataset.key = key;
+
+    let label = '';
+    try {
+      if(r.type === 'study')        label = (r.studyHtml||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+      else if(r.type === 'chtest')  label = (r.testHtml||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+      else if(r.type === 'fulltest') label = r.label || '';
+      else if(r.type === 'rest')    label = r.label || '';
+    } catch(e){ label = r.type; }
+
+    // truncate long labels
+    if(label.length > 80) label = label.slice(0, 80) + '…';
+
+    const typeColors = {study: sub.color, chtest:'#fb923c', fulltest:'#f472b6', rest:'#34d399'};
+    const typeLabels = {study:'Study', chtest:'Ch Test', fulltest:'Full Test', rest:'Rest'};
+    const tc = typeColors[r.type] || '#6c8fff';
+    const tl = typeLabels[r.type] || r.type;
+
+    item.innerHTML = `
+      <div class="today-check${done?' done':''}" data-key="${key}" data-si="${si}" onclick="toggleTodayTask(this)"></div>
+      <div style="flex:1;min-width:0">
+        <span class="phase-badge" style="background:${tc}22;color:${tc};margin-bottom:3px;display:inline-block">${tl}</span>
+        <div style="font-size:12px;font-weight:600;color:${done?'var(--dim)':'var(--text)'};text-decoration:${done?'line-through':'none'}">${sub.icon} ${sub.name}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">${label}</div>
+      </div>`;
+    box.appendChild(item);
+  });
+}
+
+function toggleTodayTask(el){
+  const key    = el.dataset.key;
+  const isDone = el.classList.contains('done');
+
+  if(isDone){ LS.remove(key); el.classList.remove('done'); }
+  else       { LS.set(key,'1'); el.classList.add('done'); }
+
+  const item = el.closest('.today-task');
+  item.classList.toggle('done-task', !isDone);
+  item.querySelectorAll('[style*="text-decoration"]').forEach(e => {
+    e.style.textDecoration = isDone ? 'none' : 'line-through';
+    e.style.color = isDone ? 'var(--text)' : 'var(--dim)';
+  });
+
+  // Sync the matching checkbox in the subject tab
+  const matchingBox = document.querySelector(`.check-box[data-rowkey="${key}"]`);
+  if(matchingBox){
+    const nowDone = !isDone;
+    matchingBox.classList.toggle('done', nowDone);
+    const tr = matchingBox.closest('tr');
+    if(tr) tr.style.opacity = nowDone ? '0.4' : '1';
+    // Also update chapter progress
+    const si = matchingBox.dataset.si;
+    if(si !== undefined){
+      const siInt = parseInt(si);
+      const sub   = SUBJECTS[siInt];
+      const n     = sub.chapters.length;
+      if(!chapterDone[siInt]) chapterDone[siInt] = new Set();
+      const firstCi = matchingBox.dataset.firstci;
+      const lastCi  = matchingBox.dataset.lastci;
+      if(firstCi !== undefined){
+        for(let i=parseInt(firstCi); i<=parseInt(lastCi); i++){
+          if(nowDone) chapterDone[siInt].add(i);
+          else chapterDone[siInt].delete(i);
+        }
+      }
+      const done = chapterDone[siInt].size;
+      const pct  = Math.round(done/n*100);
+      const pb = document.getElementById(`pbar-${siInt}`);
+      const pl = document.getElementById(`plabel-${siInt}`);
+      const pp = document.getElementById(`ppct-${siInt}`);
+      const pg = document.getElementById(`prog-${siInt}`);
+      if(pb) pb.style.width=pct+'%';
+      if(pl) pl.textContent=`${done} of ${n} chapters done`;
+      if(pp) pp.textContent=pct+'%';
+      if(pg) pg.textContent=`${done}/${n}`;
+    }
+  }
+
+  // Sync calendar
+  const days = getStudiedDays(calYear, calMonth);
+  if(!isDone){
+    const remaining = getTodaysTasks().filter(t => LS.get(t.key) !== '1').length;
+    if(remaining === 0){ days[TODAY.getDate()] = true; saveStudiedDays(calYear, calMonth, days); renderCalendar(); }
+  } else {
+    delete days[TODAY.getDate()];
+    saveStudiedDays(calYear, calMonth, days);
+    renderCalendar();
+  }
+}
+
+// ── CALENDAR ──────────────────────────────────────────────────────────────
+let calYear  = TODAY.getFullYear();
+let calMonth = TODAY.getMonth();
+
+const calKey = (y,m) => `cal_${y}_${m}`;
+const dueKey = (y,m) => `due_${y}_${m}`;
+
+function getStudiedDays(y,m){
+  const raw = LS.get(calKey(y,m));
+  return raw ? JSON.parse(raw) : {};
+}
+function saveStudiedDays(y,m,days){ LS.set(calKey(y,m), JSON.stringify(days)); }
+
+function renderCalendar(){
+  const grid  = document.getElementById('calGrid');
+  const label = document.getElementById('calMonthLabel');
+  const count = document.getElementById('calCount');
+  if(!grid) return;
+
+  label.textContent = `${MONTHS[calMonth]} ${calYear}`;
+  const studied = getStudiedDays(calYear, calMonth);
+  count.textContent = Object.values(studied).filter(Boolean).length;
+
+  const firstDay    = new Date(calYear, calMonth, 1);
+  const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+
+  grid.innerHTML = '';
+  for(let i=0; i<startOffset; i++){
+    const e=document.createElement('div'); e.className='cal-day empty'; grid.appendChild(e);
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    const isToday   = d===TODAY.getDate() && calMonth===TODAY.getMonth() && calYear===TODAY.getFullYear();
+    const isStudied = !!studied[d];
+    const cell = document.createElement('div');
+    cell.className = 'cal-day'+(isToday?' today':'')+(isStudied?' studied':'');
+    cell.innerHTML = `<span class="cal-day-num">${d}</span><span class="cal-tick">✓</span>`;
+    cell.title = isStudied ? 'Studied! Click to unmark' : 'Click to mark as studied';
+    cell.addEventListener('click', ()=>{
+      const days = getStudiedDays(calYear, calMonth);
+      if(days[d]) delete days[d]; else days[d]=true;
+      saveStudiedDays(calYear, calMonth, days);
+      renderCalendar();
+    });
+    grid.appendChild(cell);
+  }
+}
+
+document.getElementById('calPrev').addEventListener('click', ()=>{
+  calMonth--; if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar(); renderDueList();
+});
+document.getElementById('calNext').addEventListener('click', ()=>{
+  calMonth++; if(calMonth>11){calMonth=0;calYear++;}
+  renderCalendar(); renderDueList();
+});
+
+// ── DUE ITEMS (with weekly auto-update) ───────────────────────────────────
+function getDueItems(y,m){ const r=LS.get(dueKey(y,m)); return r?JSON.parse(r):[]; }
+function saveDueItems(y,m,its){ LS.set(dueKey(y,m),JSON.stringify(its)); }
+
+// Auto-add missed tasks from the past week into this month's due list
+function autoPopulateDue(){
+  const now      = new Date(TODAY);
+  const lastCheck = LS.get('due_last_check');
+  const todayKey  = `${TODAY.getFullYear()}-${TODAY.getMonth()}-${TODAY.getDate()}`;
+
+  // Only run once per day
+  if(lastCheck === todayKey) return;
+  LS.set('due_last_check', todayKey);
+
+  // Look back 7 days
+  const missedTexts = new Set();
+  for(let daysBack=1; daysBack<=7; daysBack++){
+    const d = new Date(TODAY);
+    d.setDate(d.getDate() - daysBack);
+    const dMs = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
+    ALL_SCHEDULES.forEach(({si, sub, rows}) => {
+      rows.forEach(r => {
+        if(!r.date) return;
+        const rMs = new Date(r.date.getFullYear(), r.date.getMonth(), r.date.getDate()).getTime();
+        if(rMs !== dMs) return;
+        const key = rowKey(si, r);
+        if(LS.get(key) !== '1'){
+          // This task was due in the past and wasn't ticked
+          let label = '';
+          try {
+            if(r.type==='study')       label = `${sub.icon} ${sub.name}: ` + (r.studyHtml||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+            else if(r.type==='chtest') label = `${sub.icon} ${sub.name}: ` + (r.testHtml||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,60) + ' (Test)';
+            else if(r.type==='fulltest') label = `${sub.icon} ${sub.name}: Full-Length Test ${r.num}`;
+          } catch(e){ label = `${sub.icon} ${sub.name}: ${r.type}`; }
+          if(label) missedTexts.add(label.trim());
+        }
+      });
+    });
+  }
+
+  if(missedTexts.size === 0) return;
+
+  const y = TODAY.getFullYear(), m = TODAY.getMonth();
+  const existing = getDueItems(y,m).map(i=>i.text);
+  const newItems = [...missedTexts].filter(t => !existing.includes(t));
+  if(newItems.length === 0) return;
+
+  const items = getDueItems(y,m);
+  newItems.forEach(text => items.push({ text, done:false, auto:true }));
+  saveDueItems(y,m,items);
+}
+
+function renderDueList(){
+  const list = document.getElementById('dueList');
+  if(!list) return;
+  const y=calYear, m=calMonth;
+  const items = getDueItems(y,m);
+  list.innerHTML='';
+  if(items.length===0){
+    list.innerHTML='<div class="due-empty">Nothing due — you\'re all caught up! 🎉</div>';
+    return;
+  }
+  items.forEach((item,idx)=>{
+    const row=document.createElement('div');
+    row.className='due-item'+(item.done?' done-due':'');
+    const autoTag = item.auto ? `<span style="font-size:9px;background:rgba(251,146,60,.15);color:#fb923c;border-radius:4px;padding:1px 5px;margin-left:4px">auto</span>` : '';
+    row.innerHTML=`
+      <div class="due-check${item.done?' done':''}" data-idx="${idx}"></div>
+      <div class="due-text">${item.text}${autoTag}</div>
+      <button class="due-del" data-idx="${idx}" title="Delete">×</button>`;
+    row.querySelector('.due-check').addEventListener('click',()=>{
+      const its=getDueItems(y,m); its[idx].done=!its[idx].done;
+      saveDueItems(y,m,its); renderDueList();
+    });
+    row.querySelector('.due-del').addEventListener('click',()=>{
+      const its=getDueItems(y,m); its.splice(idx,1);
+      saveDueItems(y,m,its); renderDueList();
+    });
+    list.appendChild(row);
+  });
+}
+
+document.getElementById('dueAddBtn').addEventListener('click',()=>{
+  const row=document.getElementById('dueInputRow');
+  const inp=document.getElementById('dueInput');
+  row.style.display=row.style.display==='none'?'flex':'none';
+  if(row.style.display!=='none') inp.focus();
+});
+
+function submitDueItem(){
+  const inp=document.getElementById('dueInput');
+  const text=inp.value.trim(); if(!text) return;
+  const y=calYear,m=calMonth;
+  const items=getDueItems(y,m);
+  items.push({text,done:false});
+  saveDueItems(y,m,items);
+  inp.value='';
+  document.getElementById('dueInputRow').style.display='none';
+  renderDueList();
+}
+document.getElementById('dueSubmit').addEventListener('click',submitDueItem);
+document.getElementById('dueInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter') submitDueItem();
+  if(e.key==='Escape') document.getElementById('dueInputRow').style.display='none';
+});
+
+// ── PROGRESS TRACKING (saves to localStorage) ─────────────────────────────
+const chapterDone = {};
+
+function restoreSubjectProgress(si, sub, rows){
+  const n = sub.chapters.length;
+  if(!chapterDone[si]) chapterDone[si] = new Set();
+  rows.forEach(r => {
+    const key = rowKey(si, r);
+    if(LS.get(key)==='1'){
+      if(r.firstCi !== undefined){
+        for(let i=parseInt(r.firstCi); i<=parseInt(r.lastCi); i++) chapterDone[si].add(i);
+      }
+    }
+  });
+  const done = chapterDone[si].size;
+  const pct  = Math.round(done/n*100);
+  const pb = document.getElementById(`pbar-${si}`);
+  const pl = document.getElementById(`plabel-${si}`);
+  const pp = document.getElementById(`ppct-${si}`);
+  const pg = document.getElementById(`prog-${si}`);
+  if(pb) pb.style.width = pct+'%';
+  if(pl) pl.textContent = `${done} of ${n} chapters done`;
+  if(pp) pp.textContent = pct+'%';
+  if(pg) pg.textContent = `${done}/${n}`;
+}
+
+// ── SUBJECT TABS + PANELS ─────────────────────────────────────────────────
+SUBJECTS.forEach((sub,si)=>{
+  const {rows, endDate, units, halfUnitIdx} = buildSchedule(sub);
+  const n = sub.chapters.length;
+  const cpw = sub.chaptersPerWeek || 1;
+  const totalRows = rows.length;
+  const halfChEnd   = units[halfUnitIdx-1][units[halfUnitIdx-1].length-1].ci + 1;
+  const halfChStart = units[halfUnitIdx][0].ci + 1;
+
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn';
+  btn.style.setProperty('--tab-color', sub.color);
+  btn.dataset.panel = `panel-${si}`;
+  btn.innerHTML = `<span class="tab-icon">${sub.icon}</span><span class="tab-name">${sub.short}</span><span class="tab-progress" id="prog-${si}">0/${n}</span>`;
+  tabBar.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'tab-panel';
+  panel.id = `panel-${si}`;
+
+  const hdr = document.createElement('div');
+  hdr.className = 'subject-panel-header';
+  hdr.style.background = `linear-gradient(90deg,${sub.color}15,${sub.color}05)`;
+  hdr.style.borderColor = `${sub.color}40`;
+  const studyNote = cpw > 1 ? `${cpw} chapters per study week` : `1 chapter per study week`;
+  hdr.innerHTML = `
+    <div class="subject-panel-icon">${sub.icon}</div>
+    <div>
+      <div class="subject-panel-title" style="color:${sub.color}">${sub.name}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">
+        Every <b style="color:var(--text)">${sub.weekday}</b> · ${fmt(rows[0].date)} → ${fmtY(endDate)} · ${totalRows} weeks · ${studyNote}
+      </div>
+      <div class="progress-wrap" style="margin-top:8px;width:260px;max-width:100%">
+        <div class="progress-fill" id="pbar-${si}" style="background:${sub.color};width:0%"></div>
+      </div>
+      <div class="progress-label"><span id="plabel-${si}">0 of ${n} chapters done</span><span id="ppct-${si}">0%</span></div>
+    </div>
+    <div class="subject-panel-meta">
+      ${n} chapters<br>
+      <span style="color:var(--dim);font-size:10px">Half 1: Ch 1–${halfChEnd}</span><br>
+      <span style="color:var(--dim);font-size:10px">Half 2: Ch ${halfChStart}–${n}</span>
+    </div>`;
+  panel.appendChild(hdr);
+
+  const table = document.createElement('table');
+  table.className = 'chapters-table';
+  table.innerHTML = `<thead><tr>
+    <th style="width:90px">Type</th>
+    <th style="width:54px">Week</th>
+    <th>What to do on this ${sub.weekday}</th>
+    <th style="width:76px">Date</th>
+    <th style="width:30px">✓</th>
+  </tr></thead>`;
+  const tbody = document.createElement('tbody');
+  table.appendChild(tbody);
+  panel.appendChild(table);
+  panelsEl.appendChild(panel);
+
+  let dividerDone = false;
+  rows.forEach(r => {
+    if(!dividerDone && r.type==='study' && r.firstCi >= halfChStart-1){
+      dividerDone=true;
+      const dtr=document.createElement('tr');
+      dtr.className='row-divider';
+      dtr.innerHTML=`<td colspan="5">▸ Second Half — Ch ${halfChStart}–${n}</td>`;
+      tbody.appendChild(dtr);
+    }
+    const tr = document.createElement('tr');
+    const key = rowKey(si, r);
+    const savedDone = LS.get(key)==='1';
+    if(savedDone) tr.style.opacity='0.4';
+
+    if(r.type==='study'){
+      tr.className='row-study';
+      tr.innerHTML=`
+        <td><span class="phase-badge" style="background:${sub.color}22;color:${sub.color}">Study</span></td>
+        <td><span class="week-pill">Wk ${r.weekNum}</span></td>
+        <td><div class="ch-name" style="line-height:1.8">${r.studyHtml}</div><div class="ch-sub" style="margin-top:3px">${r.note}</div></td>
+        <td class="date-cell">${fmt(r.date)}</td>
+        <td><div class="check-box${savedDone?' done':''}" data-si="${si}" data-firstci="${r.firstCi}" data-lastci="${r.lastCi}" data-rowkey="${key}" data-rowdate="${r.date.toISOString()}" onclick="toggleCheck(this)"></div></td>`;
+    } else if(r.type==='chtest'){
+      tr.className='row-chtest';
+      tr.innerHTML=`
+        <td><span class="phase-badge" style="background:#fb923c22;color:#fb923c">Ch Test</span></td>
+        <td><span class="week-pill">Wk ${r.weekNum}</span></td>
+        <td><div class="ch-name" style="line-height:1.8">${r.testHtml}</div><div class="ch-sub" style="margin-top:3px">${r.note}</div></td>
+        <td class="date-cell">${fmt(r.date)}</td>
+        <td><div class="check-box${savedDone?' done':''}" data-si="${si}" data-firstci="${r.firstCi}" data-lastci="${r.lastCi}" data-rowkey="${key}" data-rowdate="${r.date.toISOString()}" onclick="toggleCheck(this)"></div></td>`;
+    } else if(r.type==='fulltest'){
+      tr.className='row-fulltest';
+      tr.innerHTML=`
+        <td><span class="phase-badge" style="background:#f472b622;color:#f472b6">Full Test ${r.num}</span></td>
+        <td><span class="week-pill">Wk ${r.weekNum}</span></td>
+        <td><div class="ch-name" style="color:#f472b6">${r.label}</div><div class="ch-sub">${r.sub2}</div></td>
+        <td class="date-cell">${fmt(r.date)}</td>
+        <td><div class="check-box${savedDone?' done':''}" data-si="${si}" data-rowkey="${key}" onclick="toggleCheck(this)"></div></td>`;
+    } else if(r.type==='rest'){
+      tr.className='row-rest';
+      tr.innerHTML=`
+        <td><span class="phase-badge" style="background:#34d39922;color:#34d399">Rest</span></td>
+        <td><span class="week-pill">Wk ${r.weekNum}</span></td>
+        <td><div class="ch-name" style="color:#34d399">${r.label}</div><div class="ch-sub">${r.sub2}</div></td>
+        <td class="date-cell">${fmt(r.date)}</td>
+        <td><div class="check-box${savedDone?' done':''}" data-si="${si}" data-rowkey="${key}" onclick="toggleCheck(this)"></div></td>`;
+    }
+    tbody.appendChild(tr);
+  });
+
+  // Restore progress from localStorage
+  restoreSubjectProgress(si, sub, rows);
+});
+
+// Final tab
+const finalBtn = document.createElement('button');
+finalBtn.className = 'tab-btn';
+finalBtn.style.setProperty('--tab-color','#a78bfa');
+finalBtn.dataset.panel = 'panel-final';
+finalBtn.innerHTML = `<span class="tab-icon">🏆</span><span class="tab-name">Final</span>`;
+tabBar.appendChild(finalBtn);
+
+const finalPanel = document.createElement('div');
+finalPanel.className = 'tab-panel';
+finalPanel.id = 'panel-final';
+finalPanel.innerHTML = `
+  <div class="final-block">
+    <div class="final-header">🏆 Final Week — All-Subject Revision &amp; Mock Tests · 26–31 Jan 2027</div>
+    <table class="chapters-table">
+      <thead><tr><th>Type</th><th>Day</th><th>Activity</th><th>Date</th><th>✓</th></tr></thead>
+      <tbody>
+        <tr class="row-final"><td><span class="phase-badge" style="background:#a78bfa22;color:#a78bfa">Revision</span></td><td style="font-size:11px;color:var(--dim)">Mon–Tue</td><td><div class="ch-name" style="color:#a78bfa">Full Syllabus Rapid Revision — All 7 Subjects</div><div class="ch-sub">Formula sheets · Diagrams · Maps · Key definitions</div></td><td class="date-cell">26–27 Jan</td><td><div class="check-box" onclick="toggleCheck(this)"></div></td></tr>
+        <tr class="row-final"><td><span class="phase-badge" style="background:#a78bfa22;color:#a78bfa">Mock</span></td><td style="font-size:11px;color:var(--dim)">Wed–Fri</td><td><div class="ch-name" style="color:#a78bfa">Mock Board Papers — All 7 Subjects</div><div class="ch-sub">One full 3-hour paper per day under timed exam conditions</div></td><td class="date-cell">28–30 Jan</td><td><div class="check-box" onclick="toggleCheck(this)"></div></td></tr>
+        <tr class="row-final"><td><span class="phase-badge" style="background:#a78bfa22;color:#a78bfa">Analysis</span></td><td style="font-size:11px;color:var(--dim)">Sat</td><td><div class="ch-name" style="color:#a78bfa">Error Analysis &amp; Final Gap Fixing</div><div class="ch-sub">Review mocks · Target weak areas · Light revision</div></td><td class="date-cell">31 Jan</td><td><div class="check-box" onclick="toggleCheck(this)"></div></td></tr>
+        <tr class="row-final"><td><span class="phase-badge" style="background:#34d39922;color:#34d399">Ready</span></td><td style="font-size:11px;color:var(--dim)">Feb →</td><td><div class="ch-name" style="color:#34d399">February — Board Exams Begin 🎯</div><div class="ch-sub">Syllabus done · Tests done · Full buffer month behind you</div></td><td class="date-cell">Feb 2027</td><td><div class="check-box" onclick="toggleCheck(this)"></div></td></tr>
+      </tbody>
+    </table>
+  </div>`;
+panelsEl.appendChild(finalPanel);
+
+// ── TAB SWITCHING ─────────────────────────────────────────────────────────
+tabBar.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    tabBar.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.panel).classList.add('active');
+  });
+});
+
+// ── PROGRESS TRACKING (saves to localStorage) ─────────────────────────────
+function toggleCheck(el){
+  const wasDone = el.classList.contains('done');
+  el.classList.toggle('done');
+  el.closest('tr').style.opacity = el.classList.contains('done') ? '0.4' : '1';
+
+  // Save row state
+  const key = el.dataset.rowkey;
+  if(key){
+    if(el.classList.contains('done')) LS.set(key,'1');
+    else LS.remove(key);
+  }
+
+  // Update chapter progress bar
+  const si = el.dataset.si;
+  if(si !== undefined){
+    const siInt = parseInt(si);
+    const sub   = SUBJECTS[siInt];
+    const n     = sub.chapters.length;
+    if(!chapterDone[siInt]) chapterDone[siInt] = new Set();
+    const firstCi = el.dataset.firstci;
+    const lastCi  = el.dataset.lastci;
+    if(firstCi !== undefined){
+      for(let i=parseInt(firstCi); i<=parseInt(lastCi); i++){
+        if(el.classList.contains('done')) chapterDone[siInt].add(i);
+        else chapterDone[siInt].delete(i);
+      }
+    }
+    const done = chapterDone[siInt].size;
+    const pct  = Math.round(done/n*100);
+    const pb = document.getElementById(`pbar-${siInt}`);
+    const pl = document.getElementById(`plabel-${siInt}`);
+    const pp = document.getElementById(`ppct-${siInt}`);
+    const pg = document.getElementById(`prog-${siInt}`);
+    if(pb) pb.style.width=pct+'%';
+    if(pl) pl.textContent=`${done} of ${n} chapters done`;
+    if(pp) pp.textContent=pct+'%';
+    if(pg) pg.textContent=`${done}/${n}`;
+  }
+
+  // Auto-mark today studied in calendar when a task is ticked
+  const rowDateStr = el.dataset.rowdate;
+  if(rowDateStr){
+    const rd = new Date(rowDateStr);
+    const isToday = rd.getFullYear()===TODAY.getFullYear() && rd.getMonth()===TODAY.getMonth() && rd.getDate()===TODAY.getDate();
+    if(isToday){
+      const days = getStudiedDays(TODAY.getFullYear(), TODAY.getMonth());
+      if(el.classList.contains('done')) days[TODAY.getDate()] = true;
+      else {
+        // Only unmark if all today's tasks are unticked
+        const allUnticked = getTodaysTasks().every(t => LS.get(t.key) !== '1');
+        if(allUnticked) delete days[TODAY.getDate()];
+      }
+      saveStudiedDays(TODAY.getFullYear(), TODAY.getMonth(), days);
+      if(calYear===TODAY.getFullYear() && calMonth===TODAY.getMonth()) renderCalendar();
+    }
+  }
+
+  // Refresh today's tasks panel
+  renderTodaysTasks();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+autoPopulateDue();
+renderCalendar();
+renderDueList();
+renderTodaysTasks();
+
+} // end bootApp()
+</script>
+</div><!-- /#appRoot -->
+</body>
+</html>
